@@ -1,0 +1,29 @@
+[
+  {
+    "query": "Q_B1_1: Patient History",
+    "before_ms": 20.332,
+    "after_ms": 0.121,
+    "speedup_x": 168.0,
+    "rows": 24,
+    "plan_before": "SCAN appointments | USE TEMP B-TREE FOR ORDER BY",
+    "plan_after": "SEARCH appointments USING INDEX idx_appt_patient_dt (patient_id=?)"
+  },
+  {
+    "query": "Q_B1_2: Status + Date Window",
+    "before_ms": 28.258,
+    "after_ms": 4.327,
+    "speedup_x": 6.5,
+    "rows": 874,
+    "plan_before": "SCAN appointments | USE TEMP B-TREE FOR ORDER BY",
+    "plan_after": "SEARCH appointments USING INDEX idx_appt_status_dt (status=? AND appointment_datetime>? AND appointment_datetime<?)"
+  },
+  {
+    "query": "Q_B1_3: Completed per Doctor",
+    "before_ms": 52.035,
+    "after_ms": 20.184,
+    "speedup_x": 2.6,
+    "rows": 50,
+    "plan_before": "SCAN appointments | USE TEMP B-TREE FOR GROUP BY",
+    "plan_after": "SEARCH appointments USING COVERING INDEX idx_appt_status_doctor (status=?)"
+  }
+]
