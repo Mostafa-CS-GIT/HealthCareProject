@@ -1,4 +1,4 @@
-# MediTrack — Team Contribution Log (`TeamXX`)
+# MediTrack — Team Contribution Log (`MediTrack`)
 
 > **Before submission:** replace `TeamXX` with your assigned team number, then have all 3 members sign below.
 
